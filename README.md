@@ -73,6 +73,8 @@ For production, you can also configure Vercel environment variables:
 
 - `BUS_TARGET_URL`
 - `BUS_ARRIVAL_SELECTOR`
+- `BUS_ALLOWED_HOSTS` as a comma-separated list, defaults to
+  `astiko-artas.gr,www.astiko-artas.gr`
 
 Once you inspect the real arrival page markup, replace `.arrival-row` in the UI
 or set `BUS_ARRIVAL_SELECTOR` to the actual selector.

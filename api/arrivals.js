@@ -1,6 +1,7 @@
 const cheerio = require("cheerio");
 
 const DEFAULT_TARGET_URL = "https://astiko-artas.gr/";
+const DEFAULT_ALLOWED_HOSTS = ["astiko-artas.gr", "www.astiko-artas.gr"];
 const REQUEST_TIMEOUT_MS = 10000;
 
 function getStringParam(value) {
@@ -9,6 +10,19 @@ function getStringParam(value) {
 
 function normalizeText(value) {
   return value.replace(/\s+/g, " ").trim();
+}
+
+function getAllowedHosts() {
+  const configuredHosts = process.env.BUS_ALLOWED_HOSTS;
+
+  if (!configuredHosts) {
+    return DEFAULT_ALLOWED_HOSTS;
+  }
+
+  return configuredHosts
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
 }
 
 function sendJson(response, statusCode, payload) {
@@ -49,6 +63,14 @@ module.exports = async function handler(request, response) {
     return sendJson(response, 400, {
       error: "Invalid URL",
       message: "The target URL must be an absolute URL.",
+    });
+  }
+
+  const allowedHosts = getAllowedHosts();
+  if (parsedUrl.protocol !== "https:" || !allowedHosts.includes(parsedUrl.hostname)) {
+    return sendJson(response, 400, {
+      error: "URL not allowed",
+      message: `Use an HTTPS URL on one of these hosts: ${allowedHosts.join(", ")}.`,
     });
   }
 
