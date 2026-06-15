@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Arta Bus Arrivals</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">Astiko Arta</p>
+        <h1>Bus arrival tracker</h1>
+        <p>
+          Enter the CSS selector for the arrival elements on astiko-artas.gr and
+          fetch the latest scraped results through the Vercel serverless proxy.
+        </p>
+      </section>
+
+      <form id="arrival-form" class="card">
+        <label for="selector">Arrival CSS selector</label>
+        <input
+          id="selector"
+          name="selector"
+          type="text"
+          placeholder=".arrival-row"
+          autocomplete="off"
+          required
+        />
+
+        <label for="target-url">Target URL</label>
+        <input
+          id="target-url"
+          name="target-url"
+          type="url"
+          value="https://astiko-artas.gr/"
+          required
+        />
+
+        <button type="submit">Fetch arrivals</button>
+      </form>
+
+      <section class="card">
+        <div class="results-header">
+          <h2>Results</h2>
+          <span id="status">Waiting for a selector...</span>
+        </div>
+        <ul id="arrivals" class="arrival-list"></ul>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
